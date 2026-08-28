@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: oseries
+Version: 0.1.0
+Summary: Oseries VCD component with Azure database integration
+Requires-Python: >=3.11
+Requires-Dist: pyodbc>=5.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.4; extra == "dev"
+Requires-Dist: pytest-mock>=3.12; extra == "dev"
