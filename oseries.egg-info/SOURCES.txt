@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+oseries/__init__.py
+oseries.egg-info/PKG-INFO
+oseries.egg-info/SOURCES.txt
+oseries.egg-info/dependency_links.txt
+oseries.egg-info/requires.txt
+oseries.egg-info/top_level.txt
+oseries/vcd/__init__.py
+oseries/vcd/db_client.py
+tests/test_vcd_db_client.py
