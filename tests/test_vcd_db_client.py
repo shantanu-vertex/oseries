@@ -189,3 +189,22 @@ def test_execute_non_query_raises_when_not_connected():
     client = VcdDatabaseClient(server="srv", database="db")
     with pytest.raises(RuntimeError, match="not connected"):
         client.execute_non_query("DELETE FROM dbo.Test WHERE id = ?", (1,))
+
+
+@patch("oseries.vcd.db_client.pyodbc.connect")
+def test_execute_non_query_rolls_back_on_error(mock_pyodbc_connect):
+    mock_cursor = MagicMock()
+    mock_cursor.execute.side_effect = Exception("DB error")
+
+    mock_conn = MagicMock()
+    mock_conn.cursor.return_value = mock_cursor
+    mock_pyodbc_connect.return_value = mock_conn
+
+    client = VcdDatabaseClient(server="srv", database="db")
+    client.connect()
+    with pytest.raises(Exception, match="DB error"):
+        client.execute_non_query("DELETE FROM dbo.Test WHERE id = ?", (1,))
+
+    mock_conn.rollback.assert_called_once()
+    mock_conn.commit.assert_not_called()
+    mock_cursor.close.assert_called_once()

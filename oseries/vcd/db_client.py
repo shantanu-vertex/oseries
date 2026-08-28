@@ -172,5 +172,8 @@ class VcdDatabaseClient:
             cursor.execute(statement, params)
             self._connection.commit()
             return cursor.rowcount
+        except Exception:
+            self._connection.rollback()
+            raise
         finally:
             cursor.close()
